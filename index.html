@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFSP Dev Tracker | João</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+
+    <aside class="sidebar glass-panel">
+        <div class="logo">
+            <i class="ph ph-terminal-window"></i>
+            <h2>IFSP <span>DEV</span></h2>
+        </div>
+        
+        <div class="widget-container">
+            <div class="countdown-widget neon-border-blue">
+                <i class="ph ph-graduation-cap"></i>
+                <div id="relogio">Calculando...</div>
+                <small>Formatura Prevista</small>
+            </div>
+
+            <div class="pomodoro-widget neon-border-green">
+                <div class="pomo-header"><i class="ph ph-code"></i> Foco no Código</div>
+                <div id="pomo-timer">25:00</div>
+                <div class="pomo-controls">
+                    <button class="btn-pomo" onclick="iniciarPomodoro()"><i class="ph ph-play"></i></button>
+                    <button class="btn-pomo" onclick="pausarPomodoro()"><i class="ph ph-pause"></i></button>
+                    <button class="btn-pomo" onclick="resetarPomodoro()"><i class="ph ph-arrow-counter-clockwise"></i></button>
+                </div>
+            </div>
+
+            <div class="lofi-widget neon-border-purple">
+                <div class="pomo-header"><i class="ph ph-headphones"></i> Dev Lofi / Trap</div>
+                <iframe width="100%" height="60" src="https://www.youtube.com/embed/5qap5aO4i9A?autoplay=0&controls=0" frameborder="0" allow="autoplay" style="border-radius: 8px;"></iframe>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-item active" onclick="openTab(event, 'mapa-curso')"><i class="ph ph-map-trifold"></i> Mapa do Curso</button>
+            <button class="nav-item" onclick="openTab(event, 'meus-codigos')"><i class="ph ph-file-code"></i> Meus Códigos <span style="background: var(--warning); color: #000; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; margin-left: auto;">NOVO</span></button>
+            <button class="nav-item" onclick="openTab(event, 'academia-dev')"><i class="ph ph-books"></i> Academia Dev</button>
+            <button class="nav-item" onclick="openTab(event, 'portais-cursos')"><i class="ph ph-laptop"></i> Portais de Cursos</button>
+            <button class="nav-item" onclick="openTab(event, 'code-vault')"><i class="ph ph-brackets-curly"></i> Cofre de Snippets</button>
+            <button class="nav-item" onclick="openTab(event, 'kanban')"><i class="ph ph-kanban"></i> Quadro de Projetos</button>
+            <button class="nav-item" onclick="openTab(event, 'bug-diary')"><i class="ph ph-bug"></i> Diário de Bugs</button>
+            <button class="nav-item" onclick="openTab(event, 'dashboard')"><i class="ph ph-chart-polar"></i> Estatísticas</button>
+        </nav>
+        
+        <div class="user-info">
+            <div class="user-avatar"><i class="ph ph-user"></i></div>
+            <div class="user-details">
+                <p>João</p>
+                <small>Sistemas para Internet | Itapetininga</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <section id="mapa-curso" class="tab-content active">
+            <div class="header-tab flex-header">
+                <div>
+                    <h1>A Tua Jornada Full-Stack</h1>
+                    <p>Acompanha a tua evolução semestre a semestre no IFSP.</p>
+                </div>
+                <div class="week-selector glass-panel">
+                    <label for="semestre-select"><i class="ph ph-student"></i> Semestre Atual:</label>
+                    <select id="semestre-select" class="modern-select" onchange="mudarSemestre()">
+                        <option value="1">1º Semestre - A Base de Tudo</option>
+                        <option value="2">2º Semestre - Estruturas e Dados</option>
+                        <option value="3">3º Semestre - Orientação a Objetos</option>
+                        <option value="4">4º Semestre - Engenharia e Web</option>
+                        <option value="5">5º Semestre - Mobile e Nuvem</option>
+                        <option value="6">6º Semestre - IoT e Segurança (TCC)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="cycle-grid" id="semestre-container"></div>
+        </section>
+
+        <section id="meus-codigos" class="tab-content">
+            <div class="header-tab">
+                <h1>O Meu Cofre de Códigos</h1>
+                <p>Guarda aqui os teus exercícios do Guanabara, testes de mesa e projetos antes de enviar para o GitHub.</p>
+            </div>
+
+            <div class="form-card glass-panel" style="margin-bottom: 30px;">
+                <h3><i class="ph ph-code text-correct"></i> Guardar Novo Código</h3>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-top: 15px;">
+                    <input type="text" id="mycode-title" class="modern-input" placeholder="Título (Ex: Exercício 04 - Média do Aluno)">
+                    <select id="mycode-lang" class="modern-select">
+                        <option value="Portugol / VisuAlg">Portugol / VisuAlg</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="HTML/CSS">HTML / CSS</option>
+                        <option value="Python">Python</option>
+                        <option value="SQL">Banco de Dados (SQL)</option>
+                    </select>
+                </div>
+                <input type="text" id="mycode-desc" class="modern-input" placeholder="Explicação: O que este código faz?" style="margin-top: 15px;">
+                <textarea id="mycode-snippet" class="modern-input" placeholder="Cola o teu código aqui..." rows="6" style="margin-top: 15px; font-family: 'Fira Code', monospace;"></textarea>
+                
+                <button class="btn-primary btn-glow" style="margin-top: 15px;" onclick="adicionarMeuCodigo()"><i class="ph ph-floppy-disk"></i> Guardar no LocalStorage</button>
+            </div>
+
+            <h2 style="margin-bottom: 20px;"><i class="ph ph-folder-open text-accent"></i> Os Meus Arquivos</h2>
+            <div id="lista-meus-codigos" class="history-list full-width"></div>
+        </section>
+
+        <section id="portais-cursos" class="tab-content">
+            <div class="header-tab">
+                <h1>Portais de Cursos</h1>
+                <p>Plataformas essenciais para estudar tecnologias além da sala de aula e garantir as horas complementares.</p>
+            </div>
+            
+            <div class="subject-grid">
+                <div class="glass-panel materia-card" style="border-top: 4px solid var(--accent);">
+                    <h3><i class="ph ph-rocket-launch" style="color: var(--accent);"></i> Coddy.tech</h3>
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 15px;">Plataforma interativa com 'journeys'. Excelente para praticar direto no navegador.</p>
+                    <a href="https://coddy.tech/journeys/default" target="_blank" class="btn-primary" style="margin-top: auto; text-decoration: none;"><i class="ph ph-link"></i> Aceder ao Coddy</a>
+                </div>
+
+                <div class="glass-panel materia-card" style="border-top: 4px solid var(--correct);">
+                    <h3><i class="ph ph-code" style="color: var(--correct);"></i> FreeCodeCamp</h3>
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 15px;">A maior plataforma gratuita do mundo. Ensina HTML, CSS e JS com projetos reais e certificados.</p>
+                    <a href="https://www.freecodecamp.org/portuguese/" target="_blank" class="btn-primary" style="margin-top: auto; background: var(--correct); text-decoration: none;"><i class="ph ph-link"></i> Aceder FreeCodeCamp</a>
+                </div>
+
+                <div class="glass-panel materia-card" style="border-top: 4px solid var(--primary);">
+                    <h3><i class="ph ph-youtube-logo" style="color: var(--primary);"></i> Curso em Vídeo</h3>
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 15px;">O site oficial do Prof. Gustavo Guanabara. Gera certificados gratuitos após concluíres os cursos.</p>
+                    <a href="https://www.cursoemvideo.com/" target="_blank" class="btn-primary" style="margin-top: auto; background: var(--primary); text-decoration: none;"><i class="ph ph-link"></i> Aceder Curso em Vídeo</a>
+                </div>
+
+                <div class="glass-panel materia-card" style="border-top: 4px solid var(--warning);">
+                    <h3><i class="ph ph-certificate" style="color: var(--warning);"></i> Fundação Bradesco</h3>
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 15px;">A Escola Virtual oferece cursos gratuitos com certificado. Perfeito para horas complementares do IFSP.</p>
+                    <a href="https://www.ev.org.br/" target="_blank" class="btn-primary" style="margin-top: auto; background: var(--warning); text-decoration: none;"><i class="ph ph-link"></i> Aceder Escola Virtual</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="academia-dev" class="tab-content">
+            <div class="header-tab">
+                <h1>Academia Dev</h1>
+                <p>A tua biblioteca pessoal: Guias, livros obrigatórios e os melhores canais do YouTube.</p>
+            </div>
+            
+            <h2 style="margin-bottom: 20px; border-bottom: 2px solid var(--card-border); padding-bottom: 10px;"><i class="ph ph-books text-warning"></i> Acervo Literário & Docs</h2>
+            <div class="subject-grid" style="margin-bottom: 40px;">
+                <div class="glass-panel materia-card" style="border-left: 4px solid var(--warning);">
+                    <h3>Eloquent JavaScript</h3>
+                    <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 15px;">O livro definitivo para dominar JS a fundo. Traduzido para PT-BR no GitHub.</p>
+                    <a href="https://github.com/braziljs/eloquente-javascript" target="_blank" class="btn-secondary"><i class="ph ph-github-logo"></i> Ler Livro</a>
+                </div>
+                <div class="glass-panel materia-card" style="border-left: 4px solid var(--warning);">
+                    <h3>You Don't Know JS</h3>
+                    <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 15px;">Série de livros avançados que destrói os mitos do JavaScript. Para programadores seniores.</p>
+                    <a href="https://github.com/cezaraugusto/You-Dont-Know-JS" target="_blank" class="btn-secondary"><i class="ph ph-github-logo"></i> Ler Livro</a>
+                </div>
+                <div class="glass-panel materia-card" style="border-left: 4px solid var(--accent);">
+                    <h3>MDN Web Docs</h3>
+                    <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 15px;">A documentação oficial da Mozilla. A melhor fonte de pesquisa para HTML, CSS e JS.</p>
+                    <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" target="_blank" class="btn-secondary"><i class="ph ph-browser"></i> Aceder à MDN</a>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 20px; border-bottom: 2px solid var(--card-border); padding-bottom: 10px;"><i class="ph ph-youtube-logo text-primary"></i> Mentores do YouTube</h2>
+            <div class="cycle-grid" id="canais-container"></div>
+        </section>
+
+        <section id="code-vault" class="tab-content">
+            <div class="header-tab">
+                <h1>Cofre de Snippets Mestre</h1>
+                <p>Códigos estruturais prontos explicados linha a linha.</p>
+            </div>
+            
+            <div class="vault-container">
+                <div class="vault-sidebar glass-panel">
+                    <h3>Atalhos</h3>
+                    <ul id="lista-linguagens" class="lang-list"></ul>
+                </div>
+                <div class="vault-content glass-panel" style="overflow-y: auto;">
+                    <div class="viewer-header">
+                        <h3 id="snippet-title">Seleciona uma tecnologia</h3>
+                        <button class="btn-success" onclick="copiarCodigo('snippet-code')"><i class="ph ph-copy"></i> Copiar Código</button>
+                    </div>
+                    <p id="snippet-desc" class="text-muted" style="margin-bottom: 15px; font-weight: 600;"></p>
+                    
+                    <pre><code id="snippet-code" class="language-javascript">// O código aparecerá aqui...</code></pre>
+                    
+                    <div id="snippet-xray" class="glass-inner" style="margin-top: 20px; padding: 20px; border-left: 4px solid var(--accent);">
+                        <h4 style="color: var(--accent); margin-bottom: 15px;"><i class="ph ph-magnifying-glass"></i> Raio-X do Código: O que faz cada parte?</h4>
+                        <div id="xray-content" class="text-muted" style="line-height: 1.6; font-size: 0.95rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kanban" class="tab-content">
+            <div class="header-tab flex-header">
+                <div>
+                    <h1>Gestão de Projetos</h1>
+                    <p>Metodologia Ágil. Organiza as tuas tarefas e projetos pessoais.</p>
+                </div>
+                <button class="btn-primary" style="width: auto; padding: 10px 20px;" onclick="abrirModalKanban()"><i class="ph ph-plus"></i> Nova Tarefa</button>
+            </div>
+
+            <div class="kanban-board">
+                <div class="kanban-col glass-panel" id="col-todo">
+                    <div class="col-header border-warning">
+                        <h3><i class="ph ph-list-dashes"></i> Backlog</h3>
+                        <span class="task-count" id="count-todo">0</span>
+                    </div>
+                    <div class="task-list" id="list-todo"></div>
+                </div>
+
+                <div class="kanban-col glass-panel" id="col-doing">
+                    <div class="col-header border-accent">
+                        <h3><i class="ph ph-code"></i> Em Código</h3>
+                        <span class="task-count" id="count-doing">0</span>
+                    </div>
+                    <div class="task-list" id="list-doing"></div>
+                </div>
+
+                <div class="kanban-col glass-panel" id="col-done">
+                    <div class="col-header border-correct">
+                        <h3><i class="ph ph-check-circle"></i> Concluído</h3>
+                        <span class="task-count" id="count-done">0</span>
+                    </div>
+                    <div class="task-list" id="list-done"></div>
+                </div>
+            </div>
+
+            <div id="modal-kanban" class="hidden form-card glass-panel" style="margin-top: 30px;">
+                <h3>Adicionar ao Backlog</h3>
+                <input type="text" id="task-title" class="modern-input" placeholder="Título da Tarefa (Ex: Criar API do Chatbot)">
+                <textarea id="task-desc" class="modern-input" placeholder="Detalhes da tarefa..." rows="2"></textarea>
+                <select id="task-tag" class="modern-select">
+                    <option value="HyperZ">Estágio (HyperZ)</option>
+                    <option value="TCC">TCC (I Will)</option>
+                    <option value="IoT">IoT (Projetos Físicos)</option>
+                    <option value="Faculdade">IFSP</option>
+                </select>
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="fecharModalKanban()">Cancelar</button>
+                    <button class="btn-success" onclick="adicionarTarefa()">Guardar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="bug-diary" class="tab-content">
+            <div class="header-tab">
+                <h1>Diário de Bugs</h1>
+                <p>Um bom programador regista os seus erros para nunca mais os repetir.</p>
+            </div>
+
+            <div class="form-card glass-panel" style="margin-bottom: 30px;">
+                <h3><i class="ph ph-bug text-wrong"></i> Registar Novo Bug</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <input type="text" id="bug-title" class="modern-input" placeholder="Mensagem de Erro (Ex: CORS Policy Blocked)">
+                    <select id="bug-tech" class="modern-select">
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="C/C++">C / C++ (IoT)</option>
+                        <option value="Python">Python</option>
+                        <option value="PHP">PHP</option>
+                        <option value="Banco de Dados">Banco de Dados (SQL)</option>
+                    </select>
+                </div>
+                <textarea id="bug-solution" class="modern-input" placeholder="Como resolveste o problema?" rows="3" style="margin-top: 15px;"></textarea>
+                <button class="btn-primary" style="margin-top: 15px;" onclick="adicionarBug()"><i class="ph ph-floppy-disk"></i> Guardar Solução</button>
+            </div>
+
+            <div id="lista-bugs" class="history-list full-width"></div>
+        </section>
+
+        <section id="dashboard" class="tab-content">
+            <h1>Estatísticas do Desenvolvedor</h1>
+            <div class="tracker-container">
+                <div class="form-card glass-panel">
+                    <h3><i class="ph ph-medal"></i> Desafios de Lógica</h3>
+                    <p class="text-muted" style="margin-bottom: 15px;">Regista os problemas resolvidos no Beecrowd / LeetCode / VisuAlg.</p>
+                    <input type="number" id="algo-qtd" class="modern-input" placeholder="Qtd. de Problemas (Ex: 5)">
+                    <button class="btn-primary btn-glow" style="margin-top: 20px;" onclick="registarAlgoritmo()">Registar Evolução</button>
+                </div>
+                <div class="chart-card glass-panel">
+                    <canvas id="graficoAlgoritmos"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
