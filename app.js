@@ -16,7 +16,7 @@ const dbSemestres = {
         { dia: "Lógica", class: "highlight", label: "Programação", title: "Lógica e Algoritmos", desc: "Base da programação. Teste de mesa e Portugol com Guanabara.", 
           links: [
             {name: "Curso Algoritmos (Guanabara)", url: "https://www.youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV", color: "bg-js"},
-            {name: "Abrir VisuAlg Web", url: "https://visualg3.com.br/", color: "bg-red"} // Botão direto para o VisuAlg!
+            {name: "Abrir VisuAlg Web", url: "https://visualg.com.br/", color: "bg-red"} // Botão direto para o VisuAlg!
           ] 
         },
         { dia: "Hardware", class: "default", label: "Arq. Comp", title: "Arquitetura de Computadores", desc: "Como a máquina processa os dados físicos e lógicos." }
